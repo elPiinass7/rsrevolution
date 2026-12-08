@@ -1,52 +1,205 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>RS Revolution - Elige tu camino</title>
-        <meta name="description" content="RS Revolution: Fotografía profesional de motor en Valladolid. Explora nuestras galerías de drift, clásicos y eventos, y descarga fotos en máxima calidad.">
-        <meta name="google-adsense-account" content="ca-pub-1734020818189817">
-        <link rel="stylesheet" href="cssIndex/style.css" />
-        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
-        <link rel="icon" href="img/RS_RevICO.ico" type="image/x-icon" />
-        <link rel="stylesheet" href="cookies/style.css">
-        <script src="cookies/script.js" defer></script>
-    </head>
-    <body>
-        <div class="split-container">
-            <video class="main-bg-video" autoplay loop muted playsinline poster="videosIndex/posterIndex.webp">
-                <source src="videosIndex/indexBg.mp4" type="video/mp4">
-            </video>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-            <img src="img/RS_RevAFR.webp" alt="RS Revolution Logo" class="center-logo">
-            
-            <a href="fotografia.html" class="split split-left">
-                <div class="split-overlay"></div>
-                <div class="split-content">
-                    <h2>FOTOGRAFÍA</h2>
-                    <p>El motor, inmortalizado.</p>
-                </div>
+    <title>RS Revolution | Fotografía y eventos del motor</title>
+
+    <meta
+      name="description"
+      content="Descubre RS Revolution, un proyecto independiente de fotografía del motor en Valladolid. Explora galerías de coches, motocicletas, drift y eventos automovilísticos."
+    />
+
+    <meta name="robots" content="index, follow" />
+    <meta name="google-adsense-account" content="ca-pub-1734020818189817" />
+
+    <link rel="canonical" href="https://rsrevolution.es/" />
+
+    <meta property="og:title" content="RS Revolution | Fotografía y eventos del motor" />
+    <meta
+      property="og:description"
+      content="Fotografía del mundo del motor, coches, motocicletas, drift y eventos. Descubre RS Revolution."
+    />
+    <meta property="og:image" content="https://rsrevolution.es/img/RS_RevAFR.webp" />
+    <meta property="og:url" content="https://rsrevolution.es/" />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RS Revolution | Fotografía del motor" />
+    <meta
+      name="twitter:description"
+      content="Un proyecto independiente dedicado a la fotografía del mundo del motor."
+    />
+    <meta name="twitter:image" content="https://rsrevolution.es/img/RS_RevAFR.webp" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="cssIndex/style.css" />
+    <link rel="icon" href="img/RS_RevICO.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="cookies/style.css" />
+
+    <script src="cookies/script.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RS Revolution",
+        "url": "https://rsrevolution.es/",
+        "description": "Proyecto independiente dedicado a la fotografía del mundo del motor, coches, motocicletas y eventos automovilísticos.",
+        "inLanguage": "es"
+      }
+    </script>
+  </head>
+
+  <body>
+    <main>
+      <section class="split-container" aria-label="Selecciona una sección de RS Revolution">
+
+        <video
+          class="main-bg-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          poster="videosIndex/posterIndex.webp"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <source src="videosIndex/indexBg.mp4" type="video/mp4" />
+          Tu navegador no puede reproducir este vídeo.
+        </video>
+
+        <img
+          src="img/RS_RevAFR.webp"
+          alt="Logotipo de RS Revolution"
+          class="center-logo"
+          fetchpriority="high"
+        />
+
+        <a
+          href="fotografia.html"
+          class="split split-left"
+          aria-label="Entrar en la sección de fotografía"
+        >
+          <div class="split-overlay"></div>
+
+          <div class="split-content">
+            <h2>FOTOGRAFÍA</h2>
+            <p>El motor, inmortalizado.</p>
+          </div>
+        </a>
+
+        <a
+          href="eventos.html"
+          class="split split-right"
+          aria-label="Entrar en la sección de eventos"
+        >
+          <div class="split-overlay"></div>
+
+          <div class="split-content">
+            <h2
+              style="
+                color: #000;
+                text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.9);
+              "
+            >
+              EVENTOS
+            </h2>
+
+            <p
+              style="
+                color: #000;
+                font-weight: bold;
+                text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.9);
+              "
+            >
+              Siente la adrenalina.
+            </p>
+          </div>
+        </a>
+
+      </section>
+
+      <section
+        class="seo-content"
+        aria-labelledby="seo-title"
+        style="
+          background-color: #111;
+          color: #ddd;
+          padding: 45px 20px;
+          text-align: center;
+        "
+      >
+        <div style="max-width: 900px; margin: 0 auto;">
+
+          <h1
+            id="seo-title"
+            style="
+              font-family: 'Oswald', sans-serif;
+              color: #fff;
+              font-size: 2rem;
+              margin-bottom: 20px;
+            "
+          >
+            RS Revolution: fotografía del motor en Valladolid
+          </h1>
+
+          <p style="line-height: 1.8; margin-bottom: 20px;">
+            RS Revolution es un proyecto independiente nacido de la pasión
+            por la fotografía y el mundo del motor. A través de imágenes
+            de coches, motocicletas, circuitos y concentraciones, busca
+            capturar los detalles, la emoción y la personalidad de cada
+            vehículo y evento.
+          </p>
+
+          <p style="line-height: 1.8; margin-bottom: 25px;">
+            Desde la fotografía de vehículos estáticos hasta disciplinas
+            como el drift y las tandas en circuito, este espacio reúne
+            galerías fotográficas y recuerdos de diferentes encuentros
+            relacionados con la cultura automovilística, especialmente
+            en Valladolid y Castilla y León.
+          </p>
+
+          <nav
+            aria-label="Enlaces de información"
+            style="
+              display: flex;
+              justify-content: center;
+              flex-wrap: wrap;
+              gap: 20px;
+              margin-top: 20px;
+            "
+          >
+            <a href="sobreNosotros.html" style="color: #34b1ff;">
+              Sobre RS Revolution
             </a>
-            
-            <a href="eventos.html" class="split split-right">
-                <div class="split-overlay"></div>
-                <div class="split-content">
-                    <h2 style="color: #000; text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.9);">EVENTOS</h2>
-                    <p style="color: #000; font-weight: bold; text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.9);">Siente la adrenalina.</p>
-                </div>
+
+            <a href="contacto.html" style="color: #34b1ff;">
+              Contacto
             </a>
-        </div>
 
-        <div class="seo-hidden-text">
-            <h1>RS Revolution - Fotografía de Motor en Valladolid</h1>
-            <p>Plataforma oficial de fotografía de automovilismo, drift, tandas en circuitos y eventos de motor. Descarga de imágenes y galerías exclusivas.</p>
-            <nav>
-                <a href="condiciones.html">Aviso Legal</a>
-                <a href="privacidad.html">Política de Privacidad</a>
-                <a href="contacto.html">Contacto</a>
-            </nav>
-        </div>
+            <a href="condiciones.html" style="color: #34b1ff;">
+              Condiciones de uso
+            </a>
 
-        <script src="jsIndex/script.js" defer></script>
-    </body>
+            <a href="privacidad.html" style="color: #34b1ff;">
+              Política de privacidad
+            </a>
+          </nav>
+
+        </div>
+      </section>
+    </main>
+
+    <script src="jsIndex/script.js" defer></script>
+  </body>
 </html>
