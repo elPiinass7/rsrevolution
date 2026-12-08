@@ -1,0 +1,95 @@
+:root {
+        --yt-gold: #FFD700;
+        --yt-gold-dark: #D4AF37;
+    }
+
+    .navbar {
+        background: linear-gradient(to left, var(--yt-gold-dark), var(--yt-gold)) !important;
+    }
+    .navbar .nav-link {
+        color: #000 !important;
+        font-weight: bold;
+    }
+    
+    #scrollTopBtn {
+        background: linear-gradient(to bottom right, var(--yt-gold), var(--yt-gold-dark)) !important;
+        color: #000 !important;
+    }
+
+    footer {
+        background: linear-gradient(to left, var(--yt-gold-dark), var(--yt-gold)) !important;
+    }
+    footer h6 {
+        color: #000 !important;
+        font-weight: bold;
+    }
+
+    .border-gold {
+        border-left: 4px solid var(--yt-gold) !important;
+    }
+
+    .yt-glass-card {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-yt {
+        background: linear-gradient(to right, var(--yt-gold), var(--yt-gold-dark)) !important;
+        color: #000 !important;
+        border: none;
+        font-family: 'Oswald', sans-serif;
+        text-transform: uppercase;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        transition: all 0.3s ease;
+    }
+    .btn-yt:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+    }
+
+    .background-image {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        z-index: -2; /* Bajamos un nivel para meter el degradado en medio */
+        opacity: 0.45; /* Bajamos un pelín más la fuerza de la foto */
+        filter: none !important; /* ¡Quitamos el filtro gris que lo volvía blanquecino! */
+    }
+
+    body {
+        background-color: #0a0a0a; /* Un negro más puro y profundo */
+        /* Creamos una capa negra semitransparente sobre todo el fondo para dar contraste */
+        background-image: linear-gradient(to bottom, rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.9));
+        background-attachment: fixed;
+        animation: fadeIn 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    #youngtimers-form .form-control {
+    background: rgba(0, 0, 0, 0.6) !important; /* Fondo negro translúcido para que se lea perfecto */
+    color: #fff !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    transition: all 0.3s ease;
+}
+
+#youngtimers-form .form-control:focus {
+    border-color: var(--yt-gold) !important;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3) !important;
+}
+
+#youngtimers-form .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important; /* Blanco translúcido para que destaque pero sin ser texto real */
+    font-style: italic;
+}
