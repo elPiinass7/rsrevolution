@@ -1,70 +1,90 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "name": "RS Revolution",
-          "url": "https://rsrevolution.es",
-          "logo": "https://rsrevolution.es/img/RS_RevAFR.webp",
-          "sameAs": ["https://www.instagram.com/rsrevolution.es"],
-          "description": "RS Revolution captura la emoción del drift, los coches deportivos y el motor en general desde Valladolid.",
-          "address": { "@type": "PostalAddress", "addressLocality": "Valladolid", "addressCountry": "ES" },
-          "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "jsa.rsrevolution@gmail.com" }
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://rsrevolution.es/#website",
-          "url": "https://rsrevolution.es",
-          "name": "RS Revolution",
-          "publisher": { "@id": "https://rsrevolution.es" }
-        }
-      ]
-    }
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Página principal de RS REVOLUTION, fotografía profesional de motor en Valladolid.">
-    <title>RS Revolution - Fotografía</title>
+
+    <title>Fotografía de motor en Valladolid | RS Revolution</title>
+    <meta name="description" content="Descubre RS Revolution, un proyecto de fotografía de motor desde Valladolid. Imágenes de drift, circuitos, coches deportivos, concentraciones y clásicos.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="RS Revolution">
+    <meta name="google-adsense-account" content="ca-pub-1734020818189817">
+
+    <link rel="canonical" href="https://rsrevolution.es/fotografia.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="RS Revolution">
+    <meta property="og:title" content="Fotografía de motor en Valladolid | RS Revolution">
+    <meta property="og:description" content="Fotografía de drift, circuitos, coches deportivos, concentraciones y clásicos. Descubre el trabajo de RS Revolution.">
+    <meta property="og:url" content="https://rsrevolution.es/fotografia.html">
+    <meta property="og:image" content="https://rsrevolution.es/img/RS_RevAFR.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fotografía de motor | RS Revolution">
+    <meta name="twitter:description" content="Fotografía de motor, drift, circuitos y concentraciones desde Valladolid.">
+    <meta name="twitter:image" content="https://rsrevolution.es/img/RS_RevAFR.webp">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RS Revolution",
+        "url": "https://rsrevolution.es/",
+        "description": "Proyecto de fotografía de motor centrado en drift, circuitos, coches deportivos, concentraciones y vehículos clásicos."
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-    <link rel="stylesheet" href="cssFotogr/style.css" />
-    <link rel="icon" href="img/RS_RevICO.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="cssFotogr/style.css">
+    <link rel="icon" href="img/RS_RevICO.ico" type="image/x-icon">
+
     <link rel="stylesheet" href="cookies/style.css">
     <script src="cookies/script.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 </head>
-<body>
-    <button onclick="scrollToTop()" id="scrollTopBtn" title="Volver arriba">↑</button>
 
-    <nav class="navbar navbar-expand-lg position-fixed w-100" style="z-index: 1000;">
+<body>
+    <button onclick="scrollToTop()" id="scrollTopBtn" title="Volver arriba" aria-label="Volver arriba">↑</button>
+
+    <nav class="navbar navbar-expand-lg position-fixed w-100" style="z-index: 1000;" aria-label="Navegación principal">
         <div class="container-fluid d-flex align-items-center justify-content-between">
-            
+
             <div class="d-flex align-items-center">
-                <a class="navbar-brand me-1 me-md-2" href="fotografia.html">
-                    <img src="img/RS_RevAFR.webp" alt="Logo" width="65" height="65" class="d-inline-block" />
+                <a class="navbar-brand me-1 me-md-2" href="fotografia.html" aria-label="RS Revolution - Inicio">
+                    <img src="img/RS_RevAFR.webp" alt="Logo de RS Revolution" width="65" height="65" class="d-inline-block">
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Abrir menú de navegación">
                     <span class="navbar-toggler-icon"></span>
                 </button>
             </div>
 
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 mt-3 mt-lg-0 text-start text-lg-center">
-                    <li class="nav-item nav-foto-only"><a class="nav-link" href="galeria.html">Galería</a></li>
-                    <li class="nav-item nav-foto-only"><a class="nav-link" href="descargas.html">Descargas</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-                    <li class="nav-item"><a class="nav-link" href="sobreNosotros.html">Sobre nosotros</a></li>
+                    <li class="nav-item nav-foto-only">
+                        <a class="nav-link" href="galeria.html">Galería</a>
+                    </li>
+                    <li class="nav-item nav-foto-only">
+                        <a class="nav-link" href="descargas.html">Descargas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sobreNosotros.html">Sobre nosotros</a>
+                    </li>
                 </ul>
-                
+
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-start text-lg-center pe-lg-4">
-                    <li class="nav-item"><a class="nav-link" href="privacidad.html">Política de Privacidad</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="privacidad.html">Política de Privacidad</a>
+                    </li>
                 </ul>
             </div>
 
@@ -72,7 +92,7 @@
                 <div class="switch-container">
                     <span class="switch-text text-uppercase" id="text-foto">Fotos</span>
                     <label class="custom-switch">
-                        <input type="checkbox" id="pageSwitch" onchange="togglePage(this)">
+                        <input type="checkbox" id="pageSwitch" onchange="togglePage(this)" aria-label="Cambiar entre fotografía y eventos">
                         <span class="switch-slider"></span>
                     </label>
                     <span class="switch-text text-uppercase" id="text-event">Eventos</span>
@@ -82,93 +102,171 @@
         </div>
     </nav>
 
-    <header class="text-center py-5">
-      <h1 class="title has-text-white">RS Revolution Fotografía</h1>
-      <div class="dynamic-text">
-        <span class="subtitle has-text-grey-light">Fotografía que transmite</span>
-        <span id="changing-text"></span>
-      </div>
-    </header>
-
-    <div class="slider-container">
-      <div id="slider-loader"><div class="spinner"></div><p class="spinner-text">Cargando galería...</p></div>
-      <div class="slider-track" id="sliderTrack">
-        <div class="slide active"><a href="galeria.html"><img src="img/img1.webp?quality=80" width="600" height="600" alt="Fotografía 1 del carrusel del BMW M3 E92 de Javi SRC en Kotarr Burgos en el Fast and Nice de 2025" fetchpriority="high" /></a></div>
-        <div class="slide"><a href="galeria.html"><img src="img/img2.webp?quality=80" width="600" height="600" alt="Fotografía 2 del carrusel de un Mercedes AMG GT Carrera Black Series en Volrace en el Jarama de 2025" loading="lazy" /></a></div>
-        <div class="slide"><a href="galeria.html"><img src="img/img3.webp?quality=80" width="600" height="600" alt="Fotografía 3 del carrusel de un BMW E46 preparado para Drift en el FK1 de Villaverde de Medina en el evento de GumClouds de 2025" loading="lazy" /></a></div>
-        <div class="slide"><a href="galeria.html"><img src="img/img4.webp?quality=80" width="600" height="600" alt="Fotografía 4 del carrusel de un BWM E36 morado preparado para Drift en Kotarr Burgos en el Fast and Nice de 2025" loading="lazy" /></a></div>
-        <div class="slide"><a href="galeria.html"><img src="img/img5.webp?quality=80" width="600" height="600" alt="Fotografía 5 del carrusel de un Lamborghini Huracán naranja en la exposición de exóticos de Volrace Clubs en el Jarama de 2024" loading="lazy" /></a></div>
-        <div class="slide"><a href="galeria.html"><img src="img/img6.webp?quality=80" width="600" height="600" alt="Fotografía 6 del carrusel de un Mercedes preparado para Drift en Kotarr Burgos en el Fast and Nice de 2025" loading="lazy" /></a></div>
-        <div class="slide"><a href="galeria.html"><img src="img/img7.webp?quality=80" width="600" height="600" alt="Fotografía 7 del carrusel de un BMW Serie 6 de 1980 en un evento de clásicos en Aldeamayor 2025" loading="lazy" /></a></div>
-        <div class="slide"><a href="galeria.html"><img src="img/img8.webp?quality=80" width="600" height="600" alt="Fotografía 8 del carrusel de un Nissan Skyline R34 GTR en Madrid en el evento de Volrace Club en el Jarama 2025" loading="lazy" /></a></div>
-      </div>
-    </div>
-
-    <section class="section py-6" style="background-color: #1a1a1a; margin-top: 50px; margin-bottom: 50px; border-top: 1px solid #333; border-bottom: 1px solid #333;">
-        <div class="container has-text-centered">
-            <h4 class="title is-4 has-text-white mb-3" style="font-family: 'Oswald'; letter-spacing: 1px;">¿BUSCAS TUS FOTOS?</h4>
-            <p class="subtitle is-6 has-text-grey-light mb-5" style="max-width: 600px; margin: 0 auto 1.5rem auto;">Revive la adrenalina. Encuentra y descarga las fotos de los últimos eventos en alta calidad.</p>
-            <a href="descargas.html" class="button is-info is-rounded btn-eventos-new"><strong>IR A DESCARGAS</strong></a>
-        </div>
-    </section>
-
-    <section class="container my-5">
-      <div class="row justify-content-center">
-        <div class="col-md-10">
-          <div class="p-4 p-md-5 text-center" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1);">
-            <h2 class="display-5 fw-bold text-white mb-3" style="font-family: 'Oswald'; letter-spacing: 2px;">PASSION <span style="color: #34b1ff;">FOR MOTORS</span></h2>
-            <div class="mx-auto mb-4" style="width: 80px; height: 4px; background: #34b1ff;"></div>
-            <div class="row justify-content-center">
-              <div class="col-lg-10">
-                <p class="text-white opacity-75 mb-3" style="font-size: 1.05rem; line-height: 1.8;">
-                  <span class="text-white fw-bold">RS Revolution</span> es un proyecto fotográfico con sede en <span class="text-white fw-bold">Valladolid</span>, especializado en capturar la esencia técnica y emocional del automovilismo. Lo que comenzó como una afición en circuitos locales, se ha consolidado como un portfolio profesional dedicado a disciplinas de alta exigencia como el <span class="text-white fw-bold">drift</span> y eventos estáticos de alta gama.
-                </p>
-              </div>
+    <main>
+        <header class="text-center py-5">
+            <h1 class="title has-text-white">RS Revolution Fotografía</h1>
+            <div class="dynamic-text">
+                <span class="subtitle has-text-grey-light">Fotografía que transmite</span>
+                <span id="changing-text"></span>
             </div>
-          </div>
+        </header>
+
+        <div class="slider-container" aria-label="Carrusel de fotografías">
+            <div id="slider-loader">
+                <div class="spinner"></div>
+                <p class="spinner-text">Cargando galería...</p>
+            </div>
+
+            <div class="slider-track" id="sliderTrack">
+                <div class="slide active">
+                    <a href="galeria.html">
+                        <img src="img/img1.webp?quality=80" width="600" height="600" alt="BMW M3 E92 de Javi SRC en Kotarr durante Fast and Nice 2025" fetchpriority="high">
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <a href="galeria.html">
+                        <img src="img/img2.webp?quality=80" width="600" height="600" alt="Mercedes-AMG GT Black Series en Volrace, circuito del Jarama 2025" loading="lazy">
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <a href="galeria.html">
+                        <img src="img/img3.webp?quality=80" width="600" height="600" alt="BMW E46 preparado para drift en el evento Gum Clouds 2025, FK1" loading="lazy">
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <a href="galeria.html">
+                        <img src="img/img4.webp?quality=80" width="600" height="600" alt="BMW E36 morado preparado para drift en Fast and Nice 2025" loading="lazy">
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <a href="galeria.html">
+                        <img src="img/img5.webp?quality=80" width="600" height="600" alt="Lamborghini Huracán naranja en Volrace Clubs, Jarama 2024" loading="lazy">
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <a href="galeria.html">
+                        <img src="img/img6.webp?quality=80" width="600" height="600" alt="Coche preparado para drift en Fast and Nice 2025" loading="lazy">
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <a href="galeria.html">
+                        <img src="img/img7.webp?quality=80" width="600" height="600" alt="BMW Serie 6 clásico en un evento de vehículos clásicos en Aldeamayor 2025" loading="lazy">
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <a href="galeria.html">
+                        <img src="img/img8.webp?quality=80" width="600" height="600" alt="Nissan Skyline R34 GT-R en Volrace Club, Jarama 2025" loading="lazy">
+                    </a>
+                </div>
+            </div>
         </div>
-      </div>
-    </section>
+
+        <section class="section py-6" style="background-color: #1a1a1a; margin-top: 50px; margin-bottom: 50px; border-top: 1px solid #333; border-bottom: 1px solid #333;">
+            <div class="container has-text-centered">
+                <h2 class="title is-4 has-text-white mb-3" style="font-family: 'Oswald'; letter-spacing: 1px;">¿BUSCAS TUS FOTOS?</h2>
+                <p class="subtitle is-6 has-text-grey-light mb-5" style="max-width: 600px; margin: 0 auto 1.5rem auto;">
+                    Revive la adrenalina. Encuentra y descarga las fotografías de los últimos eventos en alta calidad.
+                </p>
+                <a href="descargas.html" class="button is-info is-rounded btn-eventos-new">
+                    <strong>IR A DESCARGAS</strong>
+                </a>
+            </div>
+        </section>
+
+        <section class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="p-4 p-md-5 text-center" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h2 class="display-5 fw-bold text-white mb-3" style="font-family: 'Oswald'; letter-spacing: 2px;">
+                            PASSION <span style="color: #34b1ff;">FOR MOTORS</span>
+                        </h2>
+
+                        <div class="mx-auto mb-4" style="width: 80px; height: 4px; background: #34b1ff;"></div>
+
+                        <div class="row justify-content-center">
+                            <div class="col-lg-10">
+                                <p class="text-white opacity-75 mb-3" style="font-size: 1.05rem; line-height: 1.8;">
+                                    <span class="text-white fw-bold">RS Revolution</span> es un proyecto fotográfico con sede en <span class="text-white fw-bold">Valladolid</span>, dedicado a capturar la esencia técnica y emocional del mundo del motor. Una afición nacida en los circuitos que se ha convertido en un portfolio fotográfico centrado en disciplinas como el <span class="text-white fw-bold">drift</span>, los eventos de motor y las concentraciones de vehículos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer style="background: linear-gradient(to left, #013bfa, #34b1ff); color: #fff;">
-      <div class="container">
-        <div class="row align-items-center" style="min-height: 300px">
-          <div class="col-md-6 d-flex flex-column justify-content-center align-items-center text-center">
-            <h4>Síguenos</h4>
-            <div class="social-icons d-flex gap-3 mb-3">
-              <a href="https://instagram.com/rsrevolution_" target="_blank"><img alt="Insta" height="40" src="img/instagram.webp" width="40" /></a>
-              <a href="https://tiktok.com/@rsrevolution_" target="_blank"><img alt="TikTok" height="40" src="img/tiktok.webp" width="40" /></a>
-              <a href="https://x.com/rsrevolution_" target="_blank"><img alt="X" height="40" src="img/x.webp" width="40" /></a>
+        <div class="container">
+            <div class="row align-items-center" style="min-height: 300px">
+
+                <div class="col-md-6 d-flex flex-column justify-content-center align-items-center text-center">
+                    <h4>Síguenos</h4>
+
+                    <div class="social-icons d-flex gap-3 mb-3">
+                        <a href="https://instagram.com/rsrevolution_" target="_blank" rel="noopener noreferrer" aria-label="Instagram de RS Revolution">
+                            <img alt="Instagram" height="40" src="img/instagram.webp" width="40" loading="lazy">
+                        </a>
+
+                        <a href="https://tiktok.com/@rsrevolution_" target="_blank" rel="noopener noreferrer" aria-label="TikTok de RS Revolution">
+                            <img alt="TikTok" height="40" src="img/tiktok.webp" width="40" loading="lazy">
+                        </a>
+
+                        <a href="https://x.com/rsrevolution_" target="_blank" rel="noopener noreferrer" aria-label="X de RS Revolution">
+                            <img alt="X" height="40" src="img/x.webp" width="40" loading="lazy">
+                        </a>
+                    </div>
+
+                    <hr class="w-50">
+
+                    <p class="has-text-white mt-3" style="max-width: 400px; text-align: justify">
+                        <strong>Condiciones de uso de las imágenes</strong><br>
+                        Las fotografías publicadas en esta web están protegidas por derechos de autor. No está permitido reproducirlas, distribuirlas o utilizarlas sin la correspondiente autorización.<br>
+                        <a href="condiciones.html" style="text-decoration: underline; color: #fff;">Ver todos los términos y condiciones</a>
+                    </p>
+                </div>
+
+                <div class="col-md-6 d-flex flex-column justify-content-center align-items-center text-center">
+                    <h2>Contacto</h2>
+
+                    <form class="contact-form" id="contact-form">
+                        <label for="name">Nombre:</label>
+                        <input id="name" name="from_name" type="text" autocomplete="name" maxlength="100" required>
+
+                        <label for="email">Correo:</label>
+                        <input id="email" name="reply_to" type="email" autocomplete="email" maxlength="150" required>
+
+                        <label for="message">Mensaje:</label>
+                        <textarea id="message" name="message" maxlength="3000" required></textarea>
+
+                        <div class="g-recaptcha" data-sitekey="6LdGVxktAAAAAKUSUlP8BeakyC9b0P3lncbj6WRE" data-theme="dark"></div>
+
+                        <button class="mt-3" type="submit">Enviar</button>
+
+                        <p class="mt-3" style="font-size: 0.85rem;">
+                            Al enviar el formulario, tus datos se utilizarán para gestionar y responder a tu consulta.
+                            Consulta nuestra <a href="privacidad.html" style="color: #fff; text-decoration: underline;">Política de Privacidad</a>.
+                        </p>
+                    </form>
+                </div>
+
             </div>
-            <hr class="w-50" />
-            <p class="has-text-white mt-3" style="max-width: 400px; text-align: justify">
-              <strong>Condiciones de uso de las imágenes</strong><br />
-              Todas las fotografías publicadas en este sitio web son propiedad de RS Revolution (D.V.). Prohibido su uso comercial sin permiso previo.<br />
-              <a href="https://rsrevolution.es/condiciones.html" style="text-decoration: underline; color: #fff;">Ver todos los términos y condiciones</a>
-            </p>
-          </div>
-          <div class="col-md-6 d-flex flex-column justify-content-center align-items-center text-center">
-            <h2>Contacto</h2>
-            <form class="contact-form" id="contact-form">
-              <label for="name">Nombre:</label>
-              <input id="name" name="from_name" required="" type="text" />
-              <label for="email">Correo:</label>
-              <input id="email" name="reply_to" required="" type="email" />
-              <label for="message">Mensaje:</label>
-              <textarea id="message" name="message" required=""></textarea>
-              <div class="g-recaptcha" data-sitekey="6LdGVxktAAAAAKUSUlP8BeakyC9b0P3lncbj6WRE" data-theme="dark"></div>
-              <button class="mt-3" type="submit">Enviar</button>
-            </form>
-          </div>
         </div>
-      </div>
-      <hr />
-      <h6 class="text-center has-text-white justify-content-center align-items-center mx-auto">© <script>document.write(new Date().getFullYear());</script> RS Revolution</h6>
-      <hr />
+
+        <hr />
+        <h6 class="text-center has-text-white justify-content-center align-items-center mx-auto">© <script>document.write(new Date().getFullYear());</script> RS Revolution</h6>
+        <hr />
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>    
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="jsFotogr/script.js" defer></script>
     <script src="jsFotogr/scriptSubir.js" defer></script>
     <script src="jsFotogr/scriptFormulario.js" defer></script>
