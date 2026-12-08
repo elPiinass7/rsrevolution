@@ -190,11 +190,13 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+
 function updateBannerTheme() {
 
-    const isEventos = currentUrl.includes("eventos");
-
-    const themeColor = isEventos ? "#D4AF37" : "#34b1ff";
+    // Detectar si estamos en Eventos por la URL o por el selector.
+    const isEventos =
+        currentUrl.includes("eventos") ||
+        (pageSwitch && pageSwitch.checked);
 
     if (isPortada) {
         banner.classList.add("banner-index");
@@ -205,6 +207,8 @@ function updateBannerTheme() {
 
         return;
     }
+
+    const themeColor = isEventos ? "#D4AF37" : "#34b1ff";
 
     banner.classList.remove("banner-index");
     banner.style.borderTop = `2px solid ${themeColor}`;
