@@ -190,34 +190,28 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    function updateBannerTheme() {
+function updateBannerTheme() {
 
-        let isEventos = currentUrl.includes("eventos");
+    const isEventos = currentUrl.includes("eventos");
 
-        if (pageSwitch) {
-            isEventos = pageSwitch.checked;
-        }
+    const themeColor = isEventos ? "#D4AF37" : "#34b1ff";
 
-        if (isPortada) {
+    if (isPortada) {
+        banner.classList.add("banner-index");
+        banner.style.borderTop = "none";
 
-            banner.classList.add("banner-index");
-            banner.style.borderTop = "none";
-
-            btnAceptar.style.background = "#ffffff";
-            btnAceptar.style.color = "#000000";
-
-            return;
-        }
-
-        const themeColor = isEventos ? "#D4AF37" : "#34b1ff";
-
-        banner.classList.remove("banner-index");
-
-        banner.style.borderTop = `2px solid ${themeColor}`;
-
-        btnAceptar.style.background = themeColor;
+        btnAceptar.style.background = "#ffffff";
         btnAceptar.style.color = "#000000";
+
+        return;
     }
+
+    banner.classList.remove("banner-index");
+    banner.style.borderTop = `2px solid ${themeColor}`;
+
+    btnAceptar.style.background = themeColor;
+    btnAceptar.style.color = "#000000";
+}
 
     updateBannerTheme();
 
