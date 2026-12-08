@@ -1,20 +1,8 @@
-const RS_GA_MEASUREMENT_ID = "G-0FLF50C05Z";
+(function () {
 
-window.dataLayer = window.dataLayer || [];
+    "use strict";
 
-window.gtag = function () {
-    window.dataLayer.push(arguments);
-};
-
-window.gtag("consent", "default", {
-    analytics_storage: "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied"
-});
-
-
-document.addEventListener("DOMContentLoaded", function () {
+    const RS_GA_MEASUREMENT_ID = "G-0FLF50C05Z";
 
     const CONSENT_KEY = "rs_cookies_consent";
     const CONSENT_DETAILS_KEY = "rs_cookies_consent_details";
@@ -22,11 +10,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let googleAnalyticsLoaded = false;
 
+    window.dataLayer = window.dataLayer || [];
+
+    window.gtag = window.gtag || function () {
+        window.dataLayer.push(arguments);
+    };
+
+    window.gtag("consent", "default", {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+    });
+
     function getConsent() {
+
         try {
             return localStorage.getItem(CONSENT_KEY);
         } catch (error) {
-            console.warn("No se ha podido leer el consentimiento:", error);
+            console.warn(
+                "No se ha podido leer el consentimiento:",
+                error
+            );
+
             return null;
         }
     }
@@ -40,13 +46,20 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         try {
+
             localStorage.setItem(CONSENT_KEY, value);
+
             localStorage.setItem(
                 CONSENT_DETAILS_KEY,
                 JSON.stringify(details)
             );
+
         } catch (error) {
-            console.warn("No se ha podido guardar el consentimiento:", error);
+
+            console.warn(
+                "No se ha podido guardar el consentimiento:",
+                error
+            );
         }
     }
 
@@ -82,12 +95,17 @@ document.addEventListener("DOMContentLoaded", function () {
             const analyticsScript = document.createElement("script");
 
             analyticsScript.async = true;
+
             analyticsScript.src =
                 "https://www.googletagmanager.com/gtag/js?id=" +
                 RS_GA_MEASUREMENT_ID;
 
             analyticsScript.onerror = function () {
-                console.error("No se ha podido cargar Google Analytics.");
+
+                console.error(
+                    "No se ha podido cargar Google Analytics."
+                );
+
                 googleAnalyticsLoaded = false;
             };
 
@@ -95,190 +113,259 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    const currentUrl = window.location.pathname.toLowerCase();
+    function inicializarCookies() {
 
-    const isIndex =
-        currentUrl === "/" ||
-        currentUrl.endsWith("/index.html");
+        const currentUrl = window.location.pathname.toLowerCase();
 
-    const pageSwitch = document.getElementById("pageSwitch");
+        const isIndex =
+            currentUrl === "/" ||
+            currentUrl.endsWith("/index.html");
 
-    const isPortada = isIndex && !pageSwitch;
+        const isGoldPage = currentUrl.includes("eventos");
 
-    const banner = document.createElement("div");
+        const isBluePage =
+            currentUrl.includes("fotografia") ||
+            currentUrl.includes("galeria") ||
+            currentUrl.includes("descargas");
 
-    banner.id = "cookie-banner";
+        const pageSwitch = document.getElementById("pageSwitch");
 
-    banner.setAttribute("role", "dialog");
-    banner.setAttribute("aria-label", "Preferencias de cookies");
-    banner.setAttribute("aria-live", "polite");
+        const isPortada = isIndex && !pageSwitch;
 
-    banner.innerHTML = `
-        <p class="cookie-text">
-            En RS Revolution utilizamos cookies necesarias para el funcionamiento
-            de la web y, si nos das permiso, cookies analíticas para conocer cómo
-            se utiliza el sitio.
-            <a href="privacidad.html"
-               style="color: inherit; text-decoration: underline; margin-left: 5px;">
-                Privacidad
-            </a>
-        </p>
+        if (document.getElementById("cookie-banner")) {
+            return;
+        }
 
-        <div class="cookie-buttons">
-            <button id="btn-rechazar-cookies" class="btn-rechazar" type="button">
-                SOLO BÁSICO
-            </button>
+        const banner = document.createElement("div");
 
-            <button id="btn-aceptar-cookies" class="btn-aceptar" type="button">
-                ACEPTAR TODAS
-            </button>
-        </div>
-    `;
+        banner.id = "cookie-banner";
 
-    document.body.appendChild(banner);
+        banner.setAttribute("role", "dialog");
+        banner.setAttribute("aria-label", "Preferencias de cookies");
+        banner.setAttribute("aria-live", "polite");
 
-    const btnAceptar = document.getElementById("btn-aceptar-cookies");
-    const btnRechazar = document.getElementById("btn-rechazar-cookies");
+        banner.innerHTML = `
+            <p class="cookie-text">
+                En RS Revolution utilizamos cookies necesarias para el funcionamiento
+                de la web y, si nos das permiso, cookies analíticas para conocer cómo
+                se utiliza el sitio.
+                <a href="privacidad.html"
+                   style="color: inherit; text-decoration: underline; margin-left: 5px;">
+                    Privacidad
+                </a>
+            </p>
 
-    let cookieBtn = null;
+            <div class="cookie-buttons">
+                <button id="btn-rechazar-cookies"
+                        class="btn-rechazar"
+                        type="button">
+                    SOLO BÁSICO
+                </button>
 
-    if (isPortada) {
+                <button id="btn-aceptar-cookies"
+                        class="btn-aceptar"
+                        type="button">
+                    ACEPTAR TODAS
+                </button>
+            </div>
+        `;
 
-        cookieBtn = document.createElement("button");
+        document.body.appendChild(banner);
 
-        cookieBtn.id = "cookie-toggle-btn";
-        cookieBtn.type = "button";
-        cookieBtn.innerHTML = "🍪";
-        cookieBtn.title = "Configurar preferencias de cookies";
-
-        cookieBtn.setAttribute(
-            "aria-label",
-            "Configurar preferencias de cookies"
+        const btnAceptar = document.getElementById(
+            "btn-aceptar-cookies"
         );
 
-        cookieBtn.setAttribute("aria-expanded", "false");
+        const btnRechazar = document.getElementById(
+            "btn-rechazar-cookies"
+        );
 
-        document.body.appendChild(cookieBtn);
+        let cookieBtn = null;
 
-        cookieBtn.addEventListener("click", function () {
+        if (isPortada) {
 
-            const isVisible = banner.classList.contains("show");
+            cookieBtn = document.createElement("button");
 
-            if (isVisible) {
-                cerrarPanelCookies();
-            } else {
-                abrirPanelCookies();
-            }
-        });
-    }
+            cookieBtn.id = "cookie-toggle-btn";
+            cookieBtn.type = "button";
+            cookieBtn.innerHTML = "🍪";
 
-    function abrirPanelCookies() {
+            cookieBtn.title = "Configurar preferencias de cookies";
 
-        banner.classList.add("show");
+            cookieBtn.setAttribute(
+                "aria-label",
+                "Configurar preferencias de cookies"
+            );
 
-        if (cookieBtn) {
-            cookieBtn.setAttribute("aria-expanded", "true");
-        }
-    }
-
-    function cerrarPanelCookies() {
-
-        banner.classList.remove("show");
-
-        if (cookieBtn) {
             cookieBtn.setAttribute("aria-expanded", "false");
+
+            document.body.appendChild(cookieBtn);
+
+            cookieBtn.addEventListener("click", function () {
+
+                const isVisible = banner.classList.contains("show");
+
+                if (isVisible) {
+                    cerrarPanelCookies();
+                } else {
+                    abrirPanelCookies();
+                }
+            });
         }
-    }
 
+        function abrirPanelCookies() {
 
+            banner.classList.add("show");
 
-function updateBannerTheme() {
-
-    const isBluePage =
-        currentUrl.includes("fotografia") ||
-        currentUrl.includes("galeria") ||
-        currentUrl.includes("descargas");
-
-    const isGoldPage = currentUrl.includes("eventos");
-
-    let currentTheme = "blue";
-
-    if (isGoldPage) {
-        currentTheme = "gold";
-    } else if (isBluePage) {
-        currentTheme = "blue";
-    } else {
-        try {
-            currentTheme = localStorage.getItem("rs_theme") || "blue";
-        } catch (error) {
-            console.warn("No se ha podido recuperar el tema:", error);
+            if (cookieBtn) {
+                cookieBtn.setAttribute("aria-expanded", "true");
+            }
         }
+
+        function cerrarPanelCookies() {
+
+            banner.classList.remove("show");
+
+            if (cookieBtn) {
+                cookieBtn.setAttribute("aria-expanded", "false");
+            }
+        }
+
+        function obtenerTemaActual() {
+
+            if (isGoldPage) {
+                return "gold";
+            }
+
+            if (isBluePage) {
+                return "blue";
+            }
+
+            try {
+
+                const savedTheme = localStorage.getItem("rs_theme");
+
+                return savedTheme === "gold" ? "gold" : "blue";
+
+            } catch (error) {
+
+                console.warn(
+                    "No se ha podido recuperar el tema:",
+                    error
+                );
+
+                return "blue";
+            }
+        }
+
+
+        function updateBannerTheme() {
+
+            if (isPortada) {
+
+                banner.classList.add("banner-index");
+
+                banner.style.borderTop = "none";
+
+                btnAceptar.style.background = "#ffffff";
+                btnAceptar.style.color = "#000000";
+
+                return;
+            }
+
+            const currentTheme = obtenerTemaActual();
+
+            const themeColor =
+                currentTheme === "gold"
+                    ? "#D4AF37"
+                    : "#34b1ff";
+
+            banner.classList.remove("banner-index");
+
+            banner.style.borderTop = `2px solid ${themeColor}`;
+
+            btnAceptar.style.background = themeColor;
+            btnAceptar.style.color = "#000000";
+        }
+
+        updateBannerTheme();
+
 
         if (pageSwitch) {
-            currentTheme = pageSwitch.checked ? "gold" : "blue";
+
+            pageSwitch.addEventListener("change", function () {
+
+                const selectedTheme =
+                    pageSwitch.checked ? "gold" : "blue";
+
+                try {
+
+                    localStorage.setItem(
+                        "rs_theme",
+                        selectedTheme
+                    );
+
+                } catch (error) {
+
+                    console.warn(
+                        "No se ha podido guardar el tema:",
+                        error
+                    );
+                }
+
+                updateBannerTheme();
+            });
+        }
+
+
+        btnAceptar.addEventListener("click", function () {
+
+            saveConsent("aceptadas");
+
+            activarGoogleAnalytics();
+
+            cerrarPanelCookies();
+        });
+
+
+        btnRechazar.addEventListener("click", function () {
+
+            saveConsent("rechazadas");
+
+            window.gtag("consent", "update", {
+                analytics_storage: "denied",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                ad_personalization: "denied"
+            });
+
+            cerrarPanelCookies();
+        });
+
+        const consentimiento = getConsent();
+
+        if (consentimiento === "aceptadas") {
+
+            activarGoogleAnalytics();
+
+        } else if (consentimiento !== "rechazadas") {
+
+            setTimeout(function () {
+                abrirPanelCookies();
+            }, 1000);
         }
     }
 
-    if (isPortada) {
-        banner.classList.add("banner-index");
-        banner.style.borderTop = "none";
+    if (document.readyState === "loading") {
 
-        btnAceptar.style.background = "#ffffff";
-        btnAceptar.style.color = "#000000";
+        document.addEventListener(
+            "DOMContentLoaded",
+            inicializarCookies
+        );
 
-        return;
+    } else {
+
+        inicializarCookies();
     }
 
-    const themeColor =
-        currentTheme === "gold" ? "#D4AF37" : "#34b1ff";
-
-    banner.classList.remove("banner-index");
-    banner.style.borderTop = `2px solid ${themeColor}`;
-
-    btnAceptar.style.background = themeColor;
-    btnAceptar.style.color = "#000000";
-}
-
-    updateBannerTheme();
-
-    if (pageSwitch) {
-        pageSwitch.addEventListener("change", updateBannerTheme);
-    }
-
-    btnAceptar.addEventListener("click", function () {
-
-        saveConsent("aceptadas");
-
-        activarGoogleAnalytics();
-
-        cerrarPanelCookies();
-    });
-
-    btnRechazar.addEventListener("click", function () {
-
-        saveConsent("rechazadas");
-
-        window.gtag("consent", "update", {
-            analytics_storage: "denied",
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied"
-        });
-
-        cerrarPanelCookies();
-    });
-
-    const consentimiento = getConsent();
-
-    if (consentimiento === "aceptadas") {
-
-        activarGoogleAnalytics();
-
-    } else if (consentimiento !== "rechazadas") {
-
-        setTimeout(function () {
-            abrirPanelCookies();
-        }, 1000);
-    }
-
-});
+})();
