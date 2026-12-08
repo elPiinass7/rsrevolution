@@ -191,12 +191,33 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+
 function updateBannerTheme() {
 
-    // Detectar si estamos en Eventos por la URL o por el selector.
-    const isEventos =
-        currentUrl.includes("eventos") ||
-        (pageSwitch && pageSwitch.checked);
+    const isBluePage =
+        currentUrl.includes("fotografia") ||
+        currentUrl.includes("galeria") ||
+        currentUrl.includes("descargas");
+
+    const isGoldPage = currentUrl.includes("eventos");
+
+    let currentTheme = "blue";
+
+    if (isGoldPage) {
+        currentTheme = "gold";
+    } else if (isBluePage) {
+        currentTheme = "blue";
+    } else {
+        try {
+            currentTheme = localStorage.getItem("rs_theme") || "blue";
+        } catch (error) {
+            console.warn("No se ha podido recuperar el tema:", error);
+        }
+
+        if (pageSwitch) {
+            currentTheme = pageSwitch.checked ? "gold" : "blue";
+        }
+    }
 
     if (isPortada) {
         banner.classList.add("banner-index");
@@ -208,7 +229,8 @@ function updateBannerTheme() {
         return;
     }
 
-    const themeColor = isEventos ? "#D4AF37" : "#34b1ff";
+    const themeColor =
+        currentTheme === "gold" ? "#D4AF37" : "#34b1ff";
 
     banner.classList.remove("banner-index");
     banner.style.borderTop = `2px solid ${themeColor}`;
