@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="YOUNGTIMERS CyL 2027: encuentro y exposición de vehículos youngtimer de 1997 a 2005 en Restaurante El Sarmiento, Serrada. Inscripciones limitadas a 45 vehículos.">
+    <meta name="description" content="YOUNGTIMERS CyL 2027: encuentro y exposición de vehículos youngtimer de 1997 a 2005 en Restaurante El Sarmiento, Serrada. Inscripciones pendientes de apertura.">
     <meta name="robots" content="index, follow">
 
     <meta property="og:title" content="YOUNGTIMERS CyL 2027 | RS Revolution">
-    <meta property="og:description" content="Encuentro y exposición de vehículos youngtimer de 1997 a 2005. Inscripciones limitadas a 45 vehículos.">
+    <meta property="og:description" content="Encuentro y exposición de vehículos youngtimer de 1997 a 2005. Próximamente se abrirán las inscripciones.">
     <meta property="og:image" content="https://rsrevolution.es/img/RS_RevAFR.webp">
     <meta property="og:url" content="https://rsrevolution.es/eventos.html">
     <meta property="og:type" content="website">
@@ -41,17 +41,13 @@
         gtag('config', 'G-0FLF50C05Z');
     </script>
 
-    <script>
-        var submitted = false;
-    </script>
-
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "YOUNGTIMERS CyL 2027",
         "url": "https://rsrevolution.es/eventos.html",
-        "description": "Información e inscripción para el encuentro YOUNGTIMERS CyL 2027, organizado por RS Revolution."
+        "description": "Información sobre el encuentro YOUNGTIMERS CyL 2027, organizado por RS Revolution."
     }
     </script>
 </head>
@@ -115,6 +111,7 @@
 
                 <div class="yt-glass-card p-4 p-md-5">
                     <div class="row">
+
                         <div class="col-md-5 mb-5 mb-md-0 border-end border-secondary border-opacity-25">
 
                             <h3 class="h4 text-white border-gold px-3" style="font-family: 'Oswald';">
@@ -149,93 +146,17 @@
                                 SOLICITUD DE INSCRIPCIÓN
                             </h3>
 
-                            <p class="text-secondary small mb-4">
-                                La inscripción está destinada a vehículos que cumplan los requisitos de la exposición. El envío de la solicitud no garantiza automáticamente una plaza; la organización revisará los datos y contactará contigo para confirmar la participación.
-                            </p>
+                            <div class="p-3 border border-warning rounded text-center">
+                                <h4 class="text-white mb-3">INSCRIPCIONES PENDIENTES DE APERTURA</h4>
 
-                            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { document.getElementById('youngtimers-form').style.display='none'; document.getElementById('mensaje-exito').style.display='block'; }"></iframe>
+                                <p class="text-white mb-2">
+                                    ¡Estamos preparando el encuentro!
+                                </p>
 
-                            <form action="https://docs.google.com/forms/d/e/1FAIpQLSdO-9ne7va5hkWo2JB4mAopmmNtpoF7sc7-3wuwOCbPTCw3Zg/formResponse"
-                                  method="POST"
-                                  target="hidden_iframe"
-                                  id="youngtimers-form"
-                                  onsubmit="submitted=true; this.querySelector('button[type=submit]').disabled=true; this.querySelector('button[type=submit]').innerText='ENVIANDO...';">
-
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="nombre" class="form-label text-white small">Nombre y Apellidos</label>
-                                        <input type="text" id="nombre" name="entry.724787085" class="form-control bg-transparent text-white border-secondary" autocomplete="name" required>
-                                    </div>
-
-                                    <div class="col-md-6 mb-3">
-                                        <label for="telefono" class="form-label text-white small">Teléfono</label>
-                                        <input type="tel" id="telefono" name="entry.1928829284" class="form-control bg-transparent text-white border-secondary" autocomplete="tel" required>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-4 mb-3">
-                                        <label for="marca" class="form-label text-white small">Marca</label>
-                                        <input type="text" id="marca" name="entry.994385908" class="form-control bg-transparent text-white border-secondary" placeholder="Ej: BMW" required>
-                                    </div>
-
-                                    <div class="col-md-4 mb-3">
-                                        <label for="modelo" class="form-label text-white small">Modelo</label>
-                                        <input type="text" id="modelo" name="entry.400667671" class="form-control bg-transparent text-white border-secondary" placeholder="Ej: M3 E36" required>
-                                    </div>
-
-                                    <div class="col-md-4 mb-3">
-                                        <label for="anio" class="form-label text-white small">Año</label>
-                                        <input type="number" id="anio" name="entry.1141132983" min="1997" max="2005" class="form-control bg-transparent text-white border-secondary" placeholder="2000" required>
-                                    </div>
-                                </div>
-
-                                <div class="mb-4">
-                                    <label for="foto" class="form-label text-white small">Foto del vehículo (enlace público)</label>
-                                    <input type="url" id="foto" name="entry.1985271647" class="form-control bg-transparent text-white border-secondary" placeholder="URL de Instagram, Drive u otra red social" required>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="comida" class="form-label text-white small">
-                                        ¿Te quedarás a comer en el restaurante?
-                                    </label>
-
-                                    <select id="comida" name="entry.809237930" class="form-select bg-transparent text-white border-secondary" required>
-                                        <option value="" selected disabled>Selecciona una opción</option>
-                                        <option value="Sí">Sí</option>
-                                        <option value="No">No</option>
-                                    </select>
-                                </div>
-
-                                <div id="comensales-container" class="mb-4" hidden>
-                                    <label for="comensales" class="form-label text-white small">
-                                        Número total de comensales (incluyéndote)
-                                    </label>
-
-                                    <input type="number"
-                                           id="comensales"
-                                           name="entry.10557486"
-                                           min="1"
-                                           step="1"
-                                           class="form-control bg-transparent text-white border-secondary"
-                                           placeholder="Ej: 3">
-                                </div>
-
-                                <div class="mb-4">
-                                    <p class="text-secondary  small">
-                                        <strong class="text-white">Información sobre la comida:</strong> si indicas que te quedarás a comer, no debes llamar individualmente al restaurante. La organización coordinará una reserva conjunta con Restaurante El Sarmiento para los participantes que hayan indicado que asistirán a la comida.
-                                    </p>
-                                </div>
-
-                                <button type="submit" class="btn btn-yt w-100 py-2">
-                                    ENVIAR SOLICITUD
-                                </button>
-                            </form>
-
-                            <div id="mensaje-exito" class="mt-4 p-3" style="display: none; background: rgba(255, 215, 0, 0.1); border: 1px solid var(--yt-gold); border-radius: 10px;">
-                                <h5 style="color: var(--yt-gold);" class="mb-2">¡Solicitud recibida!</h5>
-                                <p class="text-white small mb-0">
-                                    Hemos recibido los datos de tu vehículo. Revisaremos la solicitud y nos pondremos en contacto contigo para confirmar si dispones de plaza. Si has indicado que te quedarás a comer, la organización tendrá en cuenta el número de comensales para coordinar la reserva conjunta.
+                                <p class="text-secondary small mb-0">
+                                    La fecha definitiva de YOUNGTIMERS CyL 2027 está pendiente de confirmación.
+                                    Las inscripciones todavía no están abiertas.
+                                    Próximamente publicaremos todos los detalles y habilitaremos el formulario.
                                 </p>
                             </div>
 
@@ -254,22 +175,5 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="jsFotogr/script.js" defer></script>
-
-    <script>
-        const comidaSelect = document.getElementById("comida");
-        const comensalesContainer = document.getElementById("comensales-container");
-        const comensalesInput = document.getElementById("comensales");
-
-        comidaSelect.addEventListener("change", function () {
-            const seQuedaAComer = this.value === "Sí";
-
-            comensalesContainer.hidden = !seQuedaAComer;
-            comensalesInput.required = seQuedaAComer;
-
-            if (!seQuedaAComer) {
-                comensalesInput.value = "";
-            }
-        });
-    </script>
 </body>
 </html>
