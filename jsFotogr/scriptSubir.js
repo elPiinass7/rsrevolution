@@ -1,13 +1,25 @@
-const scrollBtn = document.getElementById("scrollTopBtn");
-function toggleScrollBtn() {
-  if (window.scrollY > 150) {
-    scrollBtn.style.display = "flex";
-  } else {
-    scrollBtn.style.display = "none";
-  }
-}
-window.addEventListener("scroll", toggleScrollBtn);
-window.addEventListener("load", toggleScrollBtn);
-function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
+(function () {
+    "use strict";
+
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    if (!scrollBtn) return;
+
+    function actualizarBoton() {
+        scrollBtn.style.display = window.scrollY > 150 ? "flex" : "none";
+    }
+
+    function subirArriba() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    window.addEventListener("scroll", actualizarBoton, { passive: true });
+    window.addEventListener("load", actualizarBoton);
+
+    window.scrollToTop = subirArriba;
+
+    actualizarBoton();
+})();

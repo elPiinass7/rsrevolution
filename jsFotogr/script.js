@@ -1,152 +1,270 @@
-window.addEventListener("load", () => {
-  const loader = document.getElementById("slider-loader");
-  if (loader) {
-    loader.style.opacity = "0";
-    setTimeout(() => loader.remove(), 600);
-  }
-});
 
-document.addEventListener("DOMContentLoaded", () => {
-  const sliderTrack = document.getElementById("sliderTrack");
-  
-  if (!sliderTrack) return; 
+(function () {
+    "use strict";
 
-  const slides = document.querySelectorAll(".slide");
-  const container = document.querySelector(".slider-container");
-  const totalSlides = slides.length;
-  let currentIndex = 0;
+    const paginasCamaleon = [
+        "contacto.html",
+        "sobrenosotros.html",
+        "privacidad.html",
+        "condiciones.html"
+    ];
 
-  const getGap = () => parseFloat(getComputedStyle(sliderTrack).gap) || 0;
+    const coloresOriginales = new WeakMap();
 
-  const updateSliderPosition = (animate = true) => {
-    const slideWidth = slides[0].offsetWidth;
-    const gap = getGap();
-    const offset = currentIndex * (slideWidth + gap);
-    const centerOfSlide = offset + slideWidth / 2;
-    const containerCenter = container.offsetWidth / 2;
-    const translateX = containerCenter - centerOfSlide;
+    const pathname = window.location.pathname.toLowerCase();
 
-    sliderTrack.style.transition = animate ? "transform 0.5s ease" : "none";
-    sliderTrack.style.transform = `translateX(${translateX}px)`;
-    slides.forEach((slide, index) => {
-      slide.classList.toggle("active", index === currentIndex);
-    });
-  };
+    const esPrivacidadOCondiciones =
+        pathname.endsWith("privacidad.html") ||
+        pathname.endsWith("condiciones.html");
 
-  const nextSlide = () => {
-    currentIndex = currentIndex < totalSlides - 1 ? currentIndex + 1 : 0;
-    updateSliderPosition();
-  };
-
-  updateSliderPosition(false);
-  setInterval(nextSlide, 2500);
-  window.addEventListener("resize", () => updateSliderPosition(false));
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  const textElement = document.getElementById("changing-text");
-  
-  if (!textElement) return;
-
-  const words = ["PASIÓN", "POTENCIA", "VELOCIDAD", "CALIDAD"];
-  let wordIndex = 0;
-  let letterIndex = 0;
-  let isDeleting = false;
-
-  const typeEffect = () => {
-    const currentWord = words[wordIndex];
-    const displayText = isDeleting
-      ? currentWord.substring(0, letterIndex--)
-      : currentWord.substring(0, letterIndex++);
-
-    textElement.innerHTML = displayText;
-    const typeSpeed = isDeleting ? 50 : 100;
-
-    if (!isDeleting && letterIndex === currentWord.length) {
-      setTimeout(() => (isDeleting = true), 1000);
-    } else if (isDeleting && letterIndex === 0) {
-      isDeleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-    }
-
-    setTimeout(typeEffect, typeSpeed);
-  };
-
-  typeEffect();
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-    const toggle = document.getElementById("pageSwitch");
-    const textFoto = document.getElementById("text-foto");
-    const textEvent = document.getElementById("text-event");
-    const logoLink = document.querySelector(".navbar-brand");
-    const url = window.location.href;
-    
-    const paginasCamaleon = ["contacto.html", "sobreNosotros.html", "privacidad.html", "condiciones.html"];
-    const esCamaleon = paginasCamaleon.some(pagina => url.includes(pagina));
-    
-    if (url.includes("eventos.html")) {
-        localStorage.setItem("rs_theme", "gold");
-    } else if (url.includes("fotografia.html") || url.includes("galeria.html") || url.includes("descargas.html")) {
-        localStorage.setItem("rs_theme", "blue");
-    }
-    
-    const currentTheme = localStorage.getItem("rs_theme") || "blue";
-    
-    if (esCamaleon) {
-        if (currentTheme === "gold") {
-            document.body.classList.add("gold-theme");
-        } else {
-            document.body.classList.remove("gold-theme");
+    function obtenerTema() {
+        try {
+            return localStorage.getItem("rs_theme") || "blue";
+        } catch (error) {
+            return "blue";
         }
     }
-    
-    if (toggle && textFoto && textEvent) {
-        if (currentTheme === "gold") {
-            toggle.checked = true;
-            textEvent.classList.add("active-gold");
-            textFoto.classList.remove("active-blue");
-            if (logoLink) logoLink.href = "eventos.html";
-        } else {
-            toggle.checked = false;
-            textFoto.classList.add("active-blue");
-            textEvent.classList.remove("active-gold");
-            if (logoLink) logoLink.href = "fotografia.html";
+
+    function guardarTema(tema) {
+        try {
+            localStorage.setItem("rs_theme", tema);
+        } catch (error) {
+            console.warn("No se ha podido guardar el tema:", error);
         }
     }
-});
 
-function togglePage(checkbox) {
-    const url = window.location.href;
-    const isGold = checkbox.checked;
-    const logoLink = document.querySelector(".navbar-brand");
-    
-    localStorage.setItem("rs_theme", isGold ? "gold" : "blue");
-    
-    const paginasCamaleon = ["contacto.html", "sobreNosotros.html", "privacidad.html", "condiciones.html"];
-    const esCamaleon = paginasCamaleon.some(pagina => url.includes(pagina));
-    
-    if (esCamaleon) {
+    function esPaginaCamaleon() {
+        return paginasCamaleon.some(pagina => pathname.endsWith(pagina));
+    }
+
+    function actualizarColorFooter(isGold) {
+        document.querySelectorAll("footer").forEach(footer => {
+            const elementos = [footer, ...footer.querySelectorAll("*")];
+
+            elementos.forEach(elemento => {
+                if (elemento.matches("img, svg, iframe, canvas, video, audio")) {
+                    return;
+                }
+
+                if (isGold) {
+                    if (!coloresOriginales.has(elemento)) {
+                        coloresOriginales.set(elemento, {
+                            color: elemento.style.getPropertyValue("color"),
+                            priority: elemento.style.getPropertyPriority("color")
+                        });
+                    }
+
+                    elemento.style.setProperty("color", "#000", "important");
+                } else if (coloresOriginales.has(elemento)) {
+                    const original = coloresOriginales.get(elemento);
+
+                    if (original.color) {
+                        elemento.style.setProperty(
+                            "color",
+                            original.color,
+                            original.priority
+                        );
+                    } else {
+                        elemento.style.removeProperty("color");
+                    }
+
+                    coloresOriginales.delete(elemento);
+                }
+            });
+        });
+    }
+
+    function actualizarColorNegritas() {
+        if (!esPrivacidadOCondiciones) return;
+
+        document.querySelectorAll("main strong").forEach(elemento => {
+            elemento.style.setProperty("color", "#fff", "important");
+        });
+    }
+
+    function aplicarTema(isGold) {
+        document.body.classList.toggle("gold-theme", isGold);
+        actualizarColorFooter(isGold);
+        actualizarColorNegritas();
+    }
+
+    function inicializarLoader() {
+        const loader = document.getElementById("slider-loader");
+
+        if (!loader) return;
+
+        loader.style.opacity = "0";
+        setTimeout(() => loader.remove(), 600);
+    }
+
+    function inicializarSlider() {
+        const sliderTrack = document.getElementById("sliderTrack");
+        const container = document.querySelector(".slider-container");
+
+        if (!sliderTrack || !container) return;
+
+        const slides = Array.from(sliderTrack.querySelectorAll(".slide"));
+
+        if (!slides.length) return;
+
+        let currentIndex = 0;
+        let resizeTimeout;
+
+        function actualizarSlider(animate = true) {
+            const slideWidth = slides[0].offsetWidth;
+
+            if (!slideWidth || !container.offsetWidth) return;
+
+            const gap = parseFloat(getComputedStyle(sliderTrack).gap) || 0;
+            const offset = currentIndex * (slideWidth + gap);
+            const translateX =
+                container.offsetWidth / 2 - offset - slideWidth / 2;
+
+            sliderTrack.style.transition = animate
+                ? "transform 0.5s ease"
+                : "none";
+
+            sliderTrack.style.transform = `translateX(${translateX}px)`;
+
+            slides.forEach((slide, index) => {
+                slide.classList.toggle("active", index === currentIndex);
+            });
+        }
+
+        function siguienteSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            actualizarSlider();
+        }
+
+        actualizarSlider(false);
+
+        if (slides.length > 1) {
+            setInterval(siguienteSlide, 2500);
+        }
+
+        window.addEventListener("resize", function () {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => actualizarSlider(false), 100);
+        });
+    }
+
+    function inicializarTextoAnimado() {
+        const textElement = document.getElementById("changing-text");
+
+        if (!textElement) return;
+
+        const palabras = ["PASIÓN", "POTENCIA", "VELOCIDAD", "CALIDAD"];
+
+        let wordIndex = 0;
+        let letterIndex = 0;
+        let isDeleting = false;
+
+        function escribir() {
+            const palabra = palabras[wordIndex];
+
+            letterIndex += isDeleting ? -1 : 1;
+            textElement.textContent = palabra.substring(0, letterIndex);
+
+            if (!isDeleting && letterIndex === palabra.length) {
+                setTimeout(() => {
+                    isDeleting = true;
+                    escribir();
+                }, 1000);
+
+                return;
+            }
+
+            if (isDeleting && letterIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % palabras.length;
+            }
+
+            setTimeout(escribir, isDeleting ? 50 : 100);
+        }
+
+        escribir();
+    }
+
+    function actualizarSelector() {
+        const toggle = document.getElementById("pageSwitch");
         const textFoto = document.getElementById("text-foto");
         const textEvent = document.getElementById("text-event");
-        
-        if (isGold) {
-            document.body.classList.add("gold-theme");
-            if (textEvent) textEvent.classList.add("active-gold");
-            if (textFoto) textFoto.classList.remove("active-blue");
-            if (logoLink) logoLink.href = "eventos.html";
-        } else {
-            document.body.classList.remove("gold-theme");
-            if (textFoto) textFoto.classList.add("active-blue");
-            if (textEvent) textEvent.classList.remove("active-gold");
-            if (logoLink) logoLink.href = "fotografia.html"; 
+        const logoLink = document.querySelector(".navbar-brand");
+
+        if (pathname.endsWith("eventos.html")) {
+            guardarTema("gold");
+        } else if (
+            pathname.endsWith("fotografia.html") ||
+            pathname.endsWith("galeria.html") ||
+            pathname.endsWith("descargas.html")
+        ) {
+            guardarTema("blue");
         }
-        return; 
+
+        const isGold = obtenerTema() === "gold";
+
+        if (esPaginaCamaleon()) {
+            aplicarTema(isGold);
+        }
+
+        if (toggle) {
+            toggle.checked = isGold;
+        }
+
+        if (textEvent) {
+            textEvent.classList.toggle("active-gold", isGold);
+        }
+
+        if (textFoto) {
+            textFoto.classList.toggle("active-blue", !isGold);
+        }
+
+        if (logoLink) {
+            logoLink.href = isGold ? "eventos.html" : "fotografia.html";
+        }
     }
-    
-    if (isGold) {
-        window.location.href = "eventos.html";
-    } else {
-        window.location.href = "fotografia.html";
+
+    function cambiarPagina(checkbox) {
+        if (!checkbox) return;
+
+        const isGold = checkbox.checked;
+
+        guardarTema(isGold ? "gold" : "blue");
+
+        const logoLink = document.querySelector(".navbar-brand");
+        const textFoto = document.getElementById("text-foto");
+        const textEvent = document.getElementById("text-event");
+
+        if (esPaginaCamaleon()) {
+            aplicarTema(isGold);
+
+            if (textEvent) {
+                textEvent.classList.toggle("active-gold", isGold);
+            }
+
+            if (textFoto) {
+                textFoto.classList.toggle("active-blue", !isGold);
+            }
+
+            if (logoLink) {
+                logoLink.href = isGold ? "eventos.html" : "fotografia.html";
+            }
+
+            return;
+        }
+
+        window.location.href = isGold ? "eventos.html" : "fotografia.html";
     }
-}
+
+    window.togglePage = cambiarPagina;
+
+    document.addEventListener("DOMContentLoaded", function () {
+        inicializarLoader();
+        inicializarSlider();
+        inicializarTextoAnimado();
+        actualizarSelector();
+        actualizarColorNegritas();
+    });
+
+    window.addEventListener("load", inicializarLoader);
+})();

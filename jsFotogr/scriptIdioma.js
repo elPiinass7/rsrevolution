@@ -1,10 +1,18 @@
-const btnLang = document.getElementById('toggleLang');
-const textoES = document.getElementById('texto-es');
-const textoEN = document.getElementById('texto-en');
+(function () {
+    "use strict";
 
-btnLang.addEventListener('click', () => {
-  const isSpanish = textoES.style.display !== 'none';
-  textoES.style.display = isSpanish ? 'none' : 'block';
-  textoEN.style.display = isSpanish ? 'block' : 'none';
-  btnLang.textContent = isSpanish ? 'Español' : 'English';
-});
+    const btnLang = document.getElementById("toggleLang");
+    const textoES = document.getElementById("texto-es");
+    const textoEN = document.getElementById("texto-en");
+
+    if (!btnLang || !textoES || !textoEN) return;
+
+    btnLang.addEventListener("click", function () {
+        const mostrarIngles = textoES.style.display !== "none";
+
+        textoES.style.display = mostrarIngles ? "none" : "block";
+        textoEN.style.display = mostrarIngles ? "block" : "none";
+
+        btnLang.textContent = mostrarIngles ? "Español" : "English";
+    });
+})();
